@@ -1,0 +1,30 @@
+// grab input
+make string input = read("./input.txt")
+make array inputSplit = stringSplit(input, "\n")
+
+// map to dict { "idString" : idCountInt }
+make object idDict = {}
+do {
+   make string id = inputSplit#i
+   set idDict->(id) = 1 when idDict->(id) == null else {
+      set idDict->(id) = idDict->(id) + 1
+   }
+
+} for i in range((int)inputSplit)
+
+define int sortByCountDesc(array a, array b) {
+   return b#1 - a#1
+}
+
+define int mapToIdInt(var value, int index) {
+   return stringToInt(value#0)
+}
+
+// map sorted id entries by count (descending) to ints
+make array sortedIdByCount = map(sort(entries(idDict), sortByCountDesc), mapToIdInt)
+// take first 3 and multiply
+do say("a: " + (sortedIdByCount#0 * sortedIdByCount#1 * sortedIdByCount#2))
+
+// now reverse to take take first 3 of ascending
+set sortedIdByCount = reverse(sortedIdByCount)
+do say("b: " + (sortedIdByCount#0 * sortedIdByCount#1 * sortedIdByCount#2))
